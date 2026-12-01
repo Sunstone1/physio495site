@@ -1,0 +1,849 @@
+
+                        <!DOCTYPE html>
+                        <html lang="en">
+                        <head>
+                            <meta charset="UTF-8">
+                            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+							<style>
+								body {
+									background-color: white; /* Ensure the iframe has a white background */
+								}
+
+								
+							</style>
+                        </head>
+                        <body>
+                            <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhysioPrep Study Tool</title>
+
+  <style>
+    :root {
+      --navy: #17324d;
+      --blue: #2563eb;
+      --blue-light: #eaf2ff;
+      --teal: #0f766e;
+      --green: #15803d;
+      --red: #b91c1c;
+      --orange: #c2410c;
+      --gray-50: #f8fafc;
+      --gray-100: #f1f5f9;
+      --gray-200: #e2e8f0;
+      --gray-500: #64748b;
+      --gray-700: #334155;
+      --gray-900: #0f172a;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--gray-50);
+      color: var(--gray-900);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--navy), #22577a);
+      color: white;
+      padding: 32px 20px;
+    }
+
+    .header-inner,
+    main {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .brand {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.16);
+      font-size: 26px;
+    }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 1.2;
+      margin-top: 0;
+    }
+
+    h1 {
+      margin-bottom: 4px;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+    }
+
+    .subtitle {
+      color: #dbeafe;
+      margin: 0;
+    }
+
+    main {
+      padding: 28px 20px 60px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 22px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid var(--gray-200);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 24px;
+      margin-bottom: 22px;
+    }
+
+    .card h2 {
+      color: var(--navy);
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+    }
+
+    .muted {
+      color: var(--gray-500);
+      font-size: 0.94rem;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      color: var(--gray-700);
+      margin: 16px 0 7px;
+    }
+
+    textarea,
+    input,
+    select {
+      width: 100%;
+      border: 1px solid var(--gray-200);
+      border-radius: 10px;
+      padding: 12px 13px;
+      font: inherit;
+      color: var(--gray-900);
+      background: white;
+    }
+
+    textarea {
+      min-height: 300px;
+      resize: vertical;
+    }
+
+    textarea:focus,
+    input:focus,
+    select:focus {
+      outline: 3px solid var(--blue-light);
+      border-color: var(--blue);
+    }
+
+    .file-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    input[type="file"] {
+      padding: 9px;
+      max-width: 100%;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font: inherit;
+      font-weight: 750;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .primary {
+      background: var(--blue);
+      color: white;
+    }
+
+    .secondary {
+      background: var(--gray-100);
+      color: var(--gray-700);
+    }
+
+    .success {
+      background: var(--green);
+      color: white;
+    }
+
+    .danger {
+      background: #fee2e2;
+      color: var(--red);
+    }
+
+    .tip {
+      border-left: 4px solid var(--teal);
+      background: #ecfdf5;
+      color: #14532d;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      margin-top: 16px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .stat {
+      background: var(--gray-100);
+      border-radius: 12px;
+      padding: 13px;
+      text-align: center;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.5rem;
+      color: var(--navy);
+    }
+
+    .progress-shell {
+      width: 100%;
+      height: 10px;
+      background: var(--gray-200);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 12px 0 24px;
+    }
+
+    .progress {
+      height: 100%;
+      width: 0;
+      background: var(--blue);
+      transition: width 0.2s ease;
+    }
+
+    .question {
+      border: 1px solid var(--gray-200);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+      background: white;
+    }
+
+    .question-number {
+      color: var(--blue);
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .question-text {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin: 8px 0 16px;
+    }
+
+    .option {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      border: 1px solid var(--gray-200);
+      padding: 12px;
+      border-radius: 10px;
+      margin: 8px 0;
+      cursor: pointer;
+      transition: background 0.12s ease, border 0.12s ease;
+    }
+
+    .option:hover {
+      background: var(--gray-50);
+      border-color: #93c5fd;
+    }
+
+    .option input {
+      width: auto;
+      margin-top: 4px;
+    }
+
+    .answer-feedback {
+      display: none;
+      margin-top: 14px;
+      padding: 13px;
+      border-radius: 10px;
+    }
+
+    .answer-feedback.correct {
+      display: block;
+      color: #166534;
+      background: #dcfce7;
+    }
+
+    .answer-feedback.incorrect {
+      display: block;
+      color: #991b1b;
+      background: #fee2e2;
+    }
+
+    .source {
+      color: var(--gray-500);
+      font-size: 0.85rem;
+      margin-top: 9px;
+    }
+
+    .empty {
+      text-align: center;
+      color: var(--gray-500);
+      padding: 28px;
+      border: 2px dashed var(--gray-200);
+      border-radius: 14px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .exam-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .score-banner {
+      border-radius: 14px;
+      background: var(--blue-light);
+      padding: 20px;
+      margin-bottom: 22px;
+      color: var(--navy);
+    }
+
+    @media (max-width: 800px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .controls {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">🫀</div>
+        <div>
+          <h1>PhysioPrep</h1>
+          <p class="subtitle">Turn your class materials into a practice exam.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="setupView">
+      <div class="grid">
+        <div class="card">
+          <h2>1. Add your class materials</h2>
+          <p class="muted">
+            Paste notes, a syllabus, study guide, or textbook excerpts below.
+            The prototype processes everything in your browser.
+          </p>
+
+          <textarea id="materials" placeholder="Example:
+
+The sinoatrial node is the primary pacemaker of the heart. It generates spontaneous action potentials that initiate each heartbeat.
+
+Cardiac output is the product of heart rate and stroke volume. Increased venous return can increase stroke volume through the Frank-Starling mechanism.
+
+The nephron is the functional unit of the kidney. The glomerulus filters blood plasma into Bowman's capsule."></textarea>
+
+          <div class="file-row">
+            <input id="fileInput" type="file" accept=".txt,.md,.csv" multiple />
+            <button class="secondary" id="clearMaterials">Clear materials</button>
+          </div>
+
+          <p class="muted" id="fileStatus">No files loaded.</p>
+        </div>
+
+        <div class="card">
+          <h2>2. Configure your exam</h2>
+
+          <label for="questionCount">Number of questions</label>
+          <select id="questionCount">
+            <option value="5">5 questions</option>
+            <option value="10" selected>10 questions</option>
+            <option value="15">15 questions</option>
+            <option value="20">20 questions</option>
+          </select>
+
+          <label for="difficulty">Difficulty emphasis</label>
+          <select id="difficulty">
+            <option value="basic">Basic understanding</option>
+            <option value="mixed" selected>Mixed difficulty</option>
+            <option value="application">Application-oriented</option>
+          </select>
+
+          <label for="topic">Optional topic filter</label>
+          <input id="topic" placeholder="e.g., cardiovascular, renal, neurons" />
+
+          <div class="tip">
+            For the best results, use complete sentences that explain definitions,
+            mechanisms, relationships, or processes.
+          </div>
+
+          <button class="primary" id="generateBtn" style="width: 100%; margin-top: 20px;">
+            Generate Practice Exam
+          </button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>How this prototype works</h2>
+        <p class="muted">
+          The prototype identifies useful sentences in your materials and converts
+          them into source-grounded multiple-choice questions. Distractors are
+          selected from other statements in your notes.
+        </p>
+        <p class="muted">
+          This is an educational prototype, not an official exam generator.
+          Always verify important content against your instructor's materials,
+          textbook, and course objectives.
+        </p>
+      </div>
+    </section>
+
+    <section id="examView" class="hidden">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+          <div>
+            <h2>Your Practice Exam</h2>
+            <p class="muted" id="examDescription"></p>
+          </div>
+          <button class="secondary" id="backToSetup">← Edit Materials</button>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <strong id="totalStat">0</strong>
+            Questions
+          </div>
+          <div class="stat">
+            <strong id="answeredStat">0</strong>
+            Answered
+          </div>
+          <div class="stat">
+            <strong id="scoreStat">—</strong>
+            Score
+          </div>
+        </div>
+
+        <div class="progress-shell">
+          <div class="progress" id="progressBar"></div>
+        </div>
+
+        <div id="questionsContainer"></div>
+
+        <div class="exam-actions">
+          <button class="success" id="submitBtn">Submit Exam</button>
+          <button class="secondary" id="newExamBtn">Generate New Exam</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const state = {
+      materials: "",
+      questions: [],
+      submitted: false
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    const materialsEl = $("materials");
+    const fileInput = $("fileInput");
+    const fileStatus = $("fileStatus");
+
+    function cleanText(text) {
+      return text
+        .replace(/\\r/g, "")
+        .replace(/[ \\t]+/g, " ")
+        .replace(/\\n{3,}/g, "\\n\\n")
+        .trim();
+    }
+
+    function getSentences(text) {
+      const normalized = cleanText(text);
+
+      return normalized
+        .split(/(?<=[.!?])\\s+|\\n+/)
+        .map(s => s.trim())
+        .map(s => s.replace(/^[-•*]\\s*/, ""))
+        .filter(s => {
+          const words = s.split(/\\s+/);
+          return words.length >= 7 && words.length <= 70;
+        });
+    }
+
+    function extractTopicSentences(sentences, topic) {
+      if (!topic.trim()) return sentences;
+
+      const terms = topic
+        .toLowerCase()
+        .split(/[ ,]+/)
+        .filter(Boolean);
+
+      const filtered = sentences.filter(sentence => {
+        const lower = sentence.toLowerCase();
+        return terms.some(term => lower.includes(term));
+      });
+
+      return filtered.length >= 3 ? filtered : sentences;
+    }
+
+    function shorten(text, max = 170) {
+      if (text.length <= max) return text;
+      return text.slice(0, max).replace(/\\s+\\S*$/, "") + "…";
+    }
+
+    function getKeyPhrase(sentence) {
+      const patterns = [
+        /^(.+?)\\s+(?:is|are|refers to|means|describes|consists of)\\s+(.+)$/i,
+        /^(.+?)\\s+(?:contains|includes|produces|controls|regulates|causes|increases|decreases)\\s+(.+)$/i
+      ];
+
+      for (const pattern of patterns) {
+        const match = sentence.match(pattern);
+        if (match) {
+          return {
+            subject: match[1].trim(),
+            predicate: match[2].trim()
+          };
+        }
+      }
+
+      const words = sentence.split(/\\s+/);
+      const midpoint = Math.max(3, Math.floor(words.length * 0.45));
+
+      return {
+        subject: words.slice(0, midpoint).join(" "),
+        predicate: words.slice(midpoint).join(" ")
+      };
+    }
+
+    function shuffle(array) {
+      const copy = [...array];
+
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+
+      return copy;
+    }
+
+    function makeQuestion(sentence, allSentences, index, difficulty) {
+      const phrase = getKeyPhrase(sentence);
+      const correct = phrase.predicate;
+
+      let prompt;
+
+      if (difficulty === "basic") {
+        prompt = `According to the provided materials, which statement best completes this description of ${phrase.subject}?`;
+      } else if (difficulty === "application") {
+        prompt = `Which statement most accurately applies the concept described by “${shorten(phrase.subject, 100)}”?`;
+      } else {
+        prompt = `Which statement is most consistent with the course materials about ${shorten(phrase.subject, 105)}?`;
+      }
+
+      const possibleDistractors = allSentences
+        .filter(s => s !== sentence)
+        .map(s => getKeyPhrase(s).predicate)
+        .filter(p => p.length > 10 && p !== correct);
+
+      const distractors = shuffle(possibleDistractors).slice(0, 3);
+
+      while (distractors.length < 3) {
+        distractors.push("This concept is unrelated to the process described in the question.");
+      }
+
+      const options = shuffle([correct, ...distractors]);
+
+      return {
+        id: `q-${index}-${Date.now()}`,
+        prompt,
+        options,
+        answer: correct,
+        explanation: `Your materials state: “${shorten(sentence, 260)}”`,
+        source: sentence
+      };
+    }
+
+    function generateQuestions() {
+      const raw = materialsEl.value.trim();
+
+      if (!raw) {
+        alert("Please paste or upload some class materials first.");
+        return;
+      }
+
+      const requestedCount = Number($("questionCount").value);
+      const difficulty = $("difficulty").value;
+      const topic = $("topic").value;
+
+      let sentences = getSentences(raw);
+      sentences = extractTopicSentences(sentences, topic);
+
+      if (sentences.length < 4) {
+        alert(
+          "Please provide at least four complete, informative sentences. " +
+          "Short bullet points may not contain enough information to create useful questions."
+        );
+        return;
+      }
+
+      const selected = shuffle(sentences).slice(
+        0,
+        Math.min(requestedCount, sentences.length)
+      );
+
+      state.questions = selected.map((sentence, index) =>
+        makeQuestion(sentence, sentences, index, difficulty)
+      );
+
+      state.materials = raw;
+      state.submitted = false;
+
+      renderExam();
+      $("setupView").classList.add("hidden");
+      $("examView").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderExam() {
+      $("totalStat").textContent = state.questions.length;
+      $("answeredStat").textContent = "0";
+      $("scoreStat").textContent = "—";
+
+      const difficulty = $("difficulty").selectedOptions[0].textContent;
+      const topic = $("topic").value.trim();
+
+      $("examDescription").textContent =
+        `${difficulty}${topic ? ` • Topic: ${topic}` : ""}`;
+
+      const container = $("questionsContainer");
+      container.innerHTML = "";
+
+      state.questions.forEach((question, index) => {
+        const wrapper = document.createElement("article");
+        wrapper.className = "question";
+        wrapper.dataset.questionId = question.id;
+
+        const number = document.createElement("div");
+        number.className = "question-number";
+        number.textContent = `Question ${index + 1}`;
+
+        const prompt = document.createElement("div");
+        prompt.className = "question-text";
+        prompt.textContent = question.prompt;
+
+        wrapper.appendChild(number);
+        wrapper.appendChild(prompt);
+
+        question.options.forEach((option, optionIndex) => {
+          const label = document.createElement("label");
+          label.className = "option";
+
+          const input = document.createElement("input");
+          input.type = "radio";
+          input.name = question.id;
+          input.value = option;
+
+          input.addEventListener("change", updateProgress);
+
+          const text = document.createElement("span");
+          text.textContent = option;
+
+          label.appendChild(input);
+          label.appendChild(text);
+          wrapper.appendChild(label);
+        });
+
+        const feedback = document.createElement("div");
+        feedback.className = "answer-feedback";
+        feedback.id = `feedback-${question.id}`;
+        wrapper.appendChild(feedback);
+
+        const source = document.createElement("div");
+        source.className = "source";
+        source.textContent = "Source sentence available after submission.";
+        wrapper.appendChild(source);
+
+        container.appendChild(wrapper);
+      });
+
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const answered = state.questions.filter(question =>
+        document.querySelector(`input[name="${question.id}"]:checked`)
+      ).length;
+
+      $("answeredStat").textContent = answered;
+      $("progressBar").style.width =
+        `${(answered / state.questions.length) * 100}%`;
+    }
+
+    function submitExam() {
+      let answered = 0;
+      let correct = 0;
+
+      state.questions.forEach(question => {
+        const selected = document.querySelector(
+          `input[name="${question.id}"]:checked`
+        );
+
+        const wrapper = document.querySelector(
+          `[data-question-id="${question.id}"]`
+        );
+
+        const feedback = $(`feedback-${question.id}`);
+        const source = wrapper.querySelector(".source");
+
+        if (!selected) {
+          feedback.className = "answer-feedback incorrect";
+          feedback.innerHTML =
+            `<strong>Not answered.</strong> Correct answer: ${escapeHtml(question.answer)}<br>
+             <span>${escapeHtml(question.explanation)}</span>`;
+          source.textContent = `Source: ${question.source}`;
+          return;
+        }
+
+        answered++;
+
+        if (selected.value === question.answer) {
+          correct++;
+          feedback.className = "answer-feedback correct";
+          feedback.innerHTML =
+            `<strong>Correct.</strong> ${escapeHtml(question.explanation)}`;
+        } else {
+          feedback.className = "answer-feedback incorrect";
+          feedback.innerHTML =
+            `<strong>Incorrect.</strong> Correct answer: ${escapeHtml(question.answer)}<br>
+             <span>${escapeHtml(question.explanation)}</span>`;
+        }
+
+        source.textContent = `Source: ${question.source}`;
+      });
+
+      state.submitted = true;
+
+      const score = Math.round((correct / state.questions.length) * 100);
+      $("scoreStat").textContent = `${score}%`;
+      $("answeredStat").textContent = answered;
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function escapeHtml(value) {
+      return value
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    fileInput.addEventListener("change", async (event) => {
+      const files = Array.from(event.target.files);
+
+      if (!files.length) return;
+
+      const contents = await Promise.all(
+        files.map(async file => {
+          const text = await file.text();
+          return `\\n\\n--- ${file.name} ---\\n\\n${text}`;
+        })
+      );
+
+      const existing = materialsEl.value.trim();
+      materialsEl.value = `${existing}${contents.join("")}`.trim();
+
+      fileStatus.textContent =
+        `${files.length} file${files.length === 1 ? "" : "s"} loaded.`;
+    });
+
+    $("clearMaterials").addEventListener("click", () => {
+      materialsEl.value = "";
+      fileInput.value = "";
+      fileStatus.textContent = "No files loaded.";
+    });
+
+    $("generateBtn").addEventListener("click", generateQuestions);
+
+    $("submitBtn").addEventListener("click", submitExam);
+
+    $("newExamBtn").addEventListener("click", () => {
+      generateQuestions();
+    });
+
+    $("backToSetup").addEventListener("click", () => {
+      $("examView").classList.add("hidden");
+      $("setupView").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
+
+							<script>
+                            	
+							</script>
+                        </body>
+                        </html>
+                    
